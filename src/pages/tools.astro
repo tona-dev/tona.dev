@@ -1,0 +1,17 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import ToolsWorkspace from "@/apps/tools/Tools";
+---
+
+<Layout
+  title="Tona Tools — Text & Numbers"
+  meta={[
+    {
+      name: "description",
+      content:
+        "Quick, private tools to clean text, format numbers, and transform everyday data right in your browser.",
+    },
+  ]}
+>
+  <ToolsWorkspace client:load />
+</Layout>
