@@ -156,11 +156,6 @@
   font-weight: 600;
   white-space: nowrap;
 }
-.step-number {
-  color: var(--tool-muted);
-  font: 11px monospace;
-  margin-right: 10px;
-}
 .editor-actions {
   display: flex;
   gap: 8px;
@@ -215,7 +210,27 @@
   border-radius: 6px;
 }
 .tools-transform {
-  padding: 26px 0 22px;
+  position: relative;
+  margin: 24px 0;
+  padding: 24px;
+  background: #281634;
+  border: 1px solid #654376;
+  border-radius: 12px;
+}
+.tools-transform::before,
+.tools-transform::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  height: 25px;
+  width: 2px;
+  background: #866496;
+}
+.tools-transform::before {
+  bottom: 100%;
+}
+.tools-transform::after {
+  top: 100%;
 }
 .transform-heading {
   display: flex;
@@ -234,16 +249,23 @@
   gap: 8px;
 }
 .transform-options button {
-  padding: 10px 15px;
-  border: 1px solid var(--tool-border);
-  border-radius: 7px;
-  color: #ddd2e1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 12px 16px;
+  border: 1px solid #795689;
+  border-bottom-width: 3px;
+  border-radius: 10px;
+  background: #3b254a;
+  color: #f3e9f9;
   font-size: 13px;
+  font-weight: 550;
 }
 .transform-options button[aria-pressed="true"] {
   border-color: var(--tool-accent);
-  color: var(--tool-accent);
-  background: #fff1310a;
+  color: #191606;
+  background: var(--tool-accent);
 }
 .transform-description {
   color: var(--tool-muted);
@@ -364,9 +386,6 @@
   .editor-actions .paste-button {
     padding-inline: 12px;
   }
-  .step-number {
-    margin-right: 6px;
-  }
   .tools-editor textarea {
     padding: 16px;
   }
@@ -386,10 +405,59 @@
   }
 }
 
-.tools-editor #tools-input::placeholder {
+.input-editor {
+  border: 2px solid #786080;
+  background: #201725;
+}
+.input-editor:focus-within {
+  border-color: var(--tool-accent);
+  box-shadow: 0 0 0 3px #fff13118;
+}
+.input-editor .editor-toolbar {
+  background: var(--tool-panel);
+}
+.tools-editor #tools-input {
+  min-height: 280px;
   font-family: inherit;
-  font-size: clamp(64px, 9vw, 112px);
-  font-weight: 600;
+  font-weight: 550;
   line-height: 1.2;
-  letter-spacing: -0.06em;
+  letter-spacing: -0.045em;
+}
+.tools-editor #tools-input::placeholder {
+  font: inherit;
+  letter-spacing: inherit;
+}
+.tools-shell .transform-options button:hover {
+  background: #50325f;
+  border-color: #b995ca;
+}
+.tools-shell .transform-options button[aria-pressed="true"]:hover {
+  background: #fff77a;
+  color: #191606;
+}
+.transform-icon {
+  flex-shrink: 0;
+}
+@media (max-width: 640px) {
+  .tools-transform {
+    padding: 18px 14px;
+  }
+  .transform-options button {
+    flex: 1 1 140px;
+    text-align: left;
+  }
+}
+.input-editor.is-expanded #tools-input {
+  min-height: 55vh;
+}
+
+.tools-editor #tools-input,
+.tools-editor #tools-output {
+  background: #3e3443;
+  color: #f7f3fa;
+  caret-color: #f7f3fa;
+}
+.tools-editor #tools-input::placeholder,
+.tools-editor #tools-output::placeholder {
+  color: #d0bfd9;
 }

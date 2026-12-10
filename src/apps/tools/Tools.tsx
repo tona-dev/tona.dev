@@ -8,7 +8,7 @@ export default function Tools() {
   const [selected, setSelected] = useState<string | null>(null);
   const [custom, setCustom] = useState("");
   const [expanded, setExpanded] = useState(false);
-  const [fontSize, setFontSize] = useState(18);
+  const [textScale, setTextScale] = useState(1);
   const [notice, setNotice] = useState("");
   const inputRef = useRef<HTMLTextAreaElement>(null);
   const outputRef = useRef<HTMLTextAreaElement>(null);
@@ -109,24 +109,24 @@ export default function Tools() {
           </span>
         </header>
         <section
-          className={`tools-editor ${expanded ? "is-expanded" : ""}`}
+          className={`tools-editor input-editor ${expanded ? "is-expanded" : ""}`}
           aria-labelledby="input-label"
         >
           <div className="editor-toolbar">
             <label id="input-label" htmlFor="tools-input">
-              <span className="step-number">01</span> Input
+              Input
             </label>
             <div className="editor-actions">
               <button
-                onClick={() => setFontSize((v) => Math.max(12, v - 2))}
-                disabled={fontSize <= 12}
+                onClick={() => setTextScale((v) => Math.max(0.25, v - 0.15))}
+                disabled={textScale <= 0.25}
                 aria-label="Decrease text size"
               >
                 A−
               </button>
               <button
-                onClick={() => setFontSize((v) => Math.min(30, v + 2))}
-                disabled={fontSize >= 30}
+                onClick={() => setTextScale((v) => Math.min(1.5, v + 0.15))}
+                disabled={textScale >= 1.5}
                 aria-label="Increase text size"
               >
                 A+
@@ -162,13 +162,15 @@ export default function Tools() {
             ref={inputRef}
             id="tools-input"
             spellCheck={false}
-            style={{ fontSize }}
+            style={{
+              fontSize: `clamp(${40 * textScale}px, ${8 * textScale}vw, ${96 * textScale}px)`,
+            }}
             value={input}
             onChange={(e) => {
               setInput(e.target.value);
               setNotice("");
             }}
-            placeholder="Input"
+            placeholder="Your text here..."
           />
           <div className="editor-footer">
             <span>{count(input)}</span>
@@ -186,9 +188,7 @@ export default function Tools() {
         </section>
         <section className="tools-transform" aria-labelledby="transform-label">
           <div className="transform-heading">
-            <h2 id="transform-label">
-              <span className="step-number">02</span> Transform
-            </h2>
+            <h2 id="transform-label">Transform</h2>
             <span>Choose what you want to do</span>
           </div>
           <div className="transform-options">
@@ -202,7 +202,25 @@ export default function Tools() {
                   setNotice("");
                 }}
               >
-                {item.label}
+                <span>{item.label}</span>
+                <svg
+                  className="transform-icon"
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  {selected === item.id ? (
+                    <path d="m5 12 4 4L19 6" />
+                  ) : (
+                    <path d="M4 12h16m-6-6 6 6-6 6" />
+                  )}
+                </svg>
               </button>
             ))}
           </div>
@@ -232,7 +250,7 @@ export default function Tools() {
         >
           <div className="editor-toolbar">
             <label id="output-label" htmlFor="tools-output">
-              <span className="step-number">03</span> Output
+              Output
             </label>
             <button
               className="copy-button tools-primary"
@@ -260,7 +278,7 @@ export default function Tools() {
             ref={outputRef}
             id="tools-output"
             readOnly
-            style={{ fontSize }}
+            style={{ fontSize: 18 }}
             value={output}
             placeholder="Your transformed result will appear here."
           />
@@ -288,7 +306,6 @@ export default function Tools() {
           <span>
             A small corner of <a href="/">tona.dev</a>
           </span>
-          <span>Less friction. More doing.</span>
         </footer>
       </div>
     </main>
